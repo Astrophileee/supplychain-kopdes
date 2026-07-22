@@ -5,7 +5,7 @@
 @section('content')
 <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" 
      x-data="{ showModal: false, editMode: false, currentUser: {} }"
-     @open-edit-modal.window="showModal = true; editMode = true; currentUser = $event.detail">
+     @open-edit-modal.window="showModal = true; editMode = true; currentUser = { id: $event.detail.id, name: $event.detail.name, email: $event.detail.email, role: ($event.detail.roles && $event.detail.roles.length > 0) ? $event.detail.roles[0].name : '' }">
     <div>
         <h2 class="text-2xl font-bold text-slate-800">Data User</h2>
         <p class="text-slate-500 mt-1">Kelola data pengguna sistem (Admin & Ketua Koperasi).</p>
@@ -100,7 +100,7 @@
                     </td>
                     <td class="py-3 px-4">
                         <div class="flex items-center justify-center gap-2">
-                            <button type="button" onclick='window.dispatchEvent(new CustomEvent("open-edit-modal", { detail: @json(["id" => $user->id, "name" => $user->name, "email" => $user->email, "role" => $user->roles->first()->name ?? ""]) }))' class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <button type="button" onclick='window.dispatchEvent(new CustomEvent("open-edit-modal", { detail: @json($user) }))' class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
                                 <i class="fas fa-edit"></i>
                             </button>
                             @if(auth()->id() !== $user->id)
