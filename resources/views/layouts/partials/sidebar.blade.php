@@ -17,6 +17,7 @@
     <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1.5">
         @php
             $isAdmin = Auth::user()->hasRole('admin');
+            $isKetua = Auth::user()->hasRole('ketua_koperasi');
             $navItems = [
                 ['route' => 'dashboard', 'pattern' => 'dashboard', 'icon' => 'fa-table-cells-large', 'label' => 'Dashboard', 'show' => true],
                 ['route' => 'users.index', 'pattern' => 'users.*', 'icon' => 'fa-users-gear', 'label' => 'Kelola User', 'show' => $isAdmin],
@@ -24,7 +25,8 @@
                 ['route' => 'petani.index', 'pattern' => 'petani.*', 'icon' => 'fa-tractor', 'label' => 'Data Petani', 'show' => $isAdmin],
                 ['route' => 'hasil-panen.index', 'pattern' => 'hasil-panen.*', 'icon' => 'fa-seedling', 'label' => 'Penerimaan Panen', 'show' => $isAdmin],
                 ['route' => 'distribusi.index', 'pattern' => 'distribusi.*', 'icon' => 'fa-truck-fast', 'label' => 'Distribusi Panen', 'show' => $isAdmin],
-                ['route' => 'klasifikasi.index', 'pattern' => 'klasifikasi.*', 'icon' => 'fa-chart-pie', 'label' => 'Sistem Cerdas KNN', 'show' => true],
+                ['route' => 'klasifikasi.index', 'pattern' => 'klasifikasi.*', 'icon' => 'fa-chart-pie', 'label' => 'Sistem Cerdas KNN', 'show' => $isKetua],
+                ['route' => 'laporan.distribusi', 'pattern' => 'laporan.*', 'icon' => 'fa-file-invoice', 'label' => 'Laporan Distribusi', 'show' => $isKetua],
             ];
         @endphp
 

@@ -18,6 +18,13 @@ class KlasifikasiController extends Controller
 
     public function generate(Request $request)
     {
+        if (auth()->user()->hasRole('admin')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Admin tidak diizinkan untuk meng-generate rekomendasi. Fitur ini khusus Ketua Koperasi.'
+            ], 403);
+        }
+
         // Cari hasil panen yang belum diklasifikasi
         $unclassified = HasilPanen::whereNull('label_prioritas')->get();
 

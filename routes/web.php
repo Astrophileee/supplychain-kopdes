@@ -9,6 +9,7 @@ use App\Http\Controllers\MitraController;
 use App\Http\Controllers\HasilPanenController;
 use App\Http\Controllers\DistribusiController;
 use App\Http\Controllers\KlasifikasiController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -26,10 +27,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('distribusi', DistribusiController::class);
     });
 
-    // Klasifikasi (Both can view, Admin / Ketua Koperasi)
-    Route::get('/klasifikasi', [KlasifikasiController::class, 'index'])->name('klasifikasi.index');
-    Route::post('/klasifikasi/generate', [KlasifikasiController::class, 'generate'])->name('klasifikasi.generate');
-    Route::put('/klasifikasi/{id}', [KlasifikasiController::class, 'update'])->name('klasifikasi.update');
+    // Ketua Koperasi Only
+    Route::middleware(['role:ketua_koperasi'])->group(function () {
+        Route::get('/klasifikasi', [KlasifikasiController::class, 'index'])->name('klasifikasi.index');
+        Route::post('/klasifikasi/generate', [KlasifikasiController::class, 'generate'])->name('klasifikasi.generate');
+        Route::put('/klasifikasi/{id}', [KlasifikasiController::class, 'update'])->name('klasifikasi.update');
+
+        Route::get('/laporan-distribusi', [LaporanController::class, 'distribusi'])->name('laporan.distribusi');
+        Route::get('/laporan-distribusi/pdf', [LaporanController::class, 'cetakPdf'])->name('laporan.distribusi.pdf');
+    });
 });
 
 Route::middleware('auth')->group(function () {

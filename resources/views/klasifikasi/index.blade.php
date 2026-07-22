@@ -11,9 +11,11 @@
         <p class="text-slate-500 mt-1">Generate label prioritas distribusi secara otomatis.</p>
     </div>
     
+    @if(!Auth::user()->hasRole('admin'))
     <button id="btnGenerate" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-indigo-600/20 flex items-center gap-2">
         <i class="fas fa-magic"></i> Generate Klasifikasi
     </button>
+    @endif
 
     {{-- MODAL EDIT MANUAL --}}
     <div x-show="showModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
