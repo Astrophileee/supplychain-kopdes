@@ -72,4 +72,18 @@ class KlasifikasiController extends Controller
             'message' => "$successCount data berhasil diklasifikasi secara otomatis dengan KNN." . ($failCount > 0 ? " ($failCount data gagal)" : "")
         ]);
     }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'label_prioritas' => 'required|in:Tinggi,Sedang,Rendah'
+        ]);
+
+        $hasilPanen = HasilPanen::findOrFail($id);
+        $hasilPanen->update([
+            'label_prioritas' => $request->label_prioritas
+        ]);
+
+        return redirect()->route('klasifikasi.index')->with('success', 'Label prioritas berhasil diperbarui secara manual.');
+    }
 }

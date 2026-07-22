@@ -29,6 +29,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Klasifikasi (Both can view, Admin / Ketua Koperasi)
     Route::get('/klasifikasi', [KlasifikasiController::class, 'index'])->name('klasifikasi.index');
     Route::post('/klasifikasi/generate', [KlasifikasiController::class, 'generate'])->name('klasifikasi.generate');
+    Route::put('/klasifikasi/{id}', [KlasifikasiController::class, 'update'])->name('klasifikasi.update');
 });
 
 Route::middleware('auth')->group(function () {

@@ -116,7 +116,7 @@
                     </td>
                     <td class="py-3 px-4">
                         <div class="flex items-center justify-center gap-2">
-                            <button @click="showModal = true; editMode = true; currentPanen = {{ json_encode($panen) }}" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <button @click='showModal = true; editMode = true; currentPanen = @json($panen)' class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
                                 <i class="fas fa-edit"></i>
                             </button>
                             <form action="{{ route('hasil-panen.destroy', $panen->id) }}" method="POST" class="inline-block delete-form">

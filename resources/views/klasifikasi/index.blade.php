@@ -3,7 +3,7 @@
 @section('title', 'Klasifikasi Prioritas')
 
 @section('content')
-<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" x-data="{ showModal: false, currentPanen: {} }">
     <div>
         <h2 class="text-2xl font-bold text-slate-800">Klasifikasi KNN</h2>
         <p class="text-slate-500 mt-1">Generate label prioritas distribusi secara otomatis.</p>
@@ -12,6 +12,52 @@
     <button id="btnGenerate" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-indigo-600/20 flex items-center gap-2">
         <i class="fas fa-magic"></i> Generate Klasifikasi
     </button>
+
+    {{-- MODAL EDIT MANUAL --}}
+    <div x-show="showModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div x-show="showModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" @click="showModal = false"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div x-show="showModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                
+                <form :action="'{{ url('klasifikasi') }}/' + currentPanen.id" method="POST">
+                    @csrf
+                    @method('PUT')
+                    
+                    <div class="bg-white px-6 pt-6 pb-4 sm:p-8 sm:pb-6">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                                <h3 class="text-xl font-bold text-slate-800 mb-6" id="modal-title">Override Label Prioritas</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Status Prioritas Baru</label>
+                                        <select name="label_prioritas" x-model="currentPanen.label_prioritas" required class="w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500/50">
+                                            <option value="Tinggi">Tinggi</option>
+                                            <option value="Sedang">Sedang</option>
+                                            <option value="Rendah">Rendah</option>
+                                        </select>
+                                    </div>
+                                    <div class="bg-indigo-50 rounded-xl p-4 mt-4">
+                                        <p class="text-xs text-indigo-700"><strong>Catatan:</strong> Mengubah label secara manual akan menimpa hasil prediksi dari Model Machine Learning (KNN).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 px-4 py-4 sm:px-8 sm:flex sm:flex-row-reverse border-t border-gray-100">
+                        <button type="submit" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-5 py-2.5 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                            Simpan Perubahan
+                        </button>
+                        <button type="button" @click="showModal = false" class="mt-3 w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-5 py-2.5 bg-white text-base font-medium text-slate-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm transition-colors">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -25,6 +71,7 @@
                     <th class="py-4 px-4 font-semibold">Tgl Masuk (Waktu Simpan)</th>
                     <th class="py-4 px-4 font-semibold">Kualitas</th>
                     <th class="py-4 px-4 font-semibold">Status Prioritas</th>
+                    <th class="py-4 px-4 font-semibold w-20 text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody class="text-sm text-slate-700">
@@ -48,6 +95,17 @@
                         @else
                             <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs font-semibold">Menunggu Klasifikasi</span>
                         @endif
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center justify-center">
+                            @if($panen->label_prioritas)
+                            <button @click='showModal = true; currentPanen = @json($panen)' class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center transition-colors tooltip" title="Edit Prioritas Manual">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            @else
+                            <span class="text-slate-300">-</span>
+                            @endif
+                        </div>
                     </td>
                 </tr>
                 @endforeach
