@@ -17,7 +17,19 @@ window.Swal = Swal;
 
 const dtConfig = {
     "language": {
-        "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"
+        "searchPlaceholder": "Cari...",
+        "search": "",
+        "lengthMenu": "Tampilkan _MENU_ data",
+        "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+        "infoEmpty": "Menampilkan 0 sampai 0 dari 0 data",
+        "infoFiltered": "(disaring dari _MAX_ data keseluruhan)",
+        "zeroRecords": "Tidak ditemukan data yang sesuai",
+        "paginate": {
+            "first": "Pertama",
+            "last": "Terakhir",
+            "next": "Selanjutnya",
+            "previous": "Sebelumnya"
+        }
     },
     "dom": '<"flex flex-col md:flex-row justify-between items-center mb-4 gap-4"lf>rt<"flex flex-col md:flex-row justify-between items-center mt-4 gap-4"ip>',
     "classes": {
