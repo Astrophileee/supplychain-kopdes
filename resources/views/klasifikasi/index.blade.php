@@ -3,7 +3,9 @@
 @section('title', 'Klasifikasi Prioritas')
 
 @section('content')
-<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" x-data="{ showModal: false, currentPanen: {} }">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" 
+     x-data="{ showModal: false, currentPanen: {} }"
+     @open-edit-modal.window="showModal = true; currentPanen = $event.detail">
     <div>
         <h2 class="text-2xl font-bold text-slate-800">Klasifikasi KNN</h2>
         <p class="text-slate-500 mt-1">Generate label prioritas distribusi secara otomatis.</p>
@@ -99,7 +101,7 @@
                     <td class="py-3 px-4">
                         <div class="flex items-center justify-center">
                             @if($panen->label_prioritas)
-                            <button @click='showModal = true; currentPanen = @json($panen)' class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center transition-colors tooltip" title="Edit Prioritas Manual">
+                            <button type="button" onclick='window.dispatchEvent(new CustomEvent("open-edit-modal", { detail: @json($panen) }))' class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center transition-colors tooltip" title="Edit Prioritas Manual">
                                 <i class="fas fa-edit"></i>
                             </button>
                             @else

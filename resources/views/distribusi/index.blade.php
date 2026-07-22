@@ -3,7 +3,9 @@
 @section('title', 'Data Distribusi Panen')
 
 @section('content')
-<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" x-data="{ showModal: false, editMode: false, currentData: {} }">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" 
+     x-data="{ showModal: false, editMode: false, currentData: {} }"
+     @open-edit-modal.window="showModal = true; editMode = true; currentData = $event.detail">
     <div>
         <h2 class="text-2xl font-bold text-slate-800">Distribusi Panen</h2>
         <p class="text-slate-500 mt-1">Kelola pencatatan keluar barang (distribusi) ke Mitra.</p>
@@ -103,7 +105,7 @@
                     <td class="py-3 px-4">{{ $dist->user->name ?? '-' }}</td>
                     <td class="py-3 px-4">
                         <div class="flex items-center justify-center gap-2">
-                            <button @click='showModal = true; editMode = true; currentData = @json($dist)' class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <button type="button" onclick='window.dispatchEvent(new CustomEvent("open-edit-modal", { detail: @json($dist) }))' class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
                                 <i class="fas fa-edit"></i>
                             </button>
                             <form action="{{ route('distribusi.destroy', $dist->id) }}" method="POST" class="inline-block delete-form">
