@@ -16,10 +16,10 @@ import "sweetalert2/dist/sweetalert2.min.css";
 window.Swal = Swal;
 
 const dtConfig = {
+    "lengthChange": false,
     "language": {
         "searchPlaceholder": "Cari...",
         "search": "",
-        "lengthMenu": "Tampilkan _MENU_ data",
         "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
         "infoEmpty": "Menampilkan 0 sampai 0 dari 0 data",
         "infoFiltered": "(disaring dari _MAX_ data keseluruhan)",
@@ -31,11 +31,10 @@ const dtConfig = {
             "previous": "Sebelumnya"
         }
     },
-    "dom": '<"flex flex-col md:flex-row justify-between items-center mb-4 gap-4"lf>rt<"flex flex-col md:flex-row justify-between items-center mt-4 gap-4"ip>',
+    "dom": '<"flex flex-col md:flex-row justify-between items-center mb-4 gap-4"f>rt<"flex flex-col md:flex-row justify-between items-center mt-4 gap-4"ip>',
     "classes": {
         "sWrapper": "dataTables_wrapper dt-tailwindcss",
         "sFilterInput": "rounded-xl border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500/50 text-sm ml-2",
-        "sLengthSelect": "rounded-xl border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500/50 text-sm mr-2",
     }
 };
 
@@ -47,6 +46,7 @@ $(document).ready(function () {
     if ($('#klasifikasiTable').length) $('#klasifikasiTable').DataTable(dtConfig);
     if ($('#distribusiTable').length) $('#distribusiTable').DataTable(dtConfig);
     if ($('#usersTable').length) $('#usersTable').DataTable(dtConfig);
+    if ($('#laporanTable').length) $('#laporanTable').DataTable(dtConfig);
 
     // Global Delete Confirmation
     $('.btn-delete').on('click', function(e) {
