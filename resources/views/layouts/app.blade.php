@@ -11,13 +11,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body class="bg-gray-50 text-slate-800 font-['Outfit'] antialiased">
+<body class="bg-[#0b1329] text-slate-100 font-['Outfit'] antialiased selection:bg-emerald-500 selection:text-white">
     <div class="flex h-screen overflow-hidden">
         {{-- SIDEBAR --}}
         @include('layouts.partials.sidebar')
 
         {{-- MAIN CONTENT --}}
-        <div class="flex-1 flex flex-col overflow-hidden min-w-0 bg-gray-50">
+        <div class="flex-1 flex flex-col overflow-hidden min-w-0 bg-[#0f172a]">
             {{-- HEADER --}}
             @include('layouts.partials.header')
 
@@ -29,7 +29,9 @@
                             icon: 'success',
                             title: 'Berhasil',
                             text: '{{ session('success') }}',
-                            confirmButtonColor: '#10b981'
+                            confirmButtonColor: '#10b981',
+                            background: '#1e293b',
+                            color: '#f8fafc'
                         });
                     });
                 </script>
@@ -42,14 +44,16 @@
                             icon: 'error',
                             title: 'Oops...',
                             text: '{{ session('error') }}',
-                            confirmButtonColor: '#ef4444'
+                            confirmButtonColor: '#ef4444',
+                            background: '#1e293b',
+                            color: '#f8fafc'
                         });
                     });
                 </script>
             @endif
 
             {{-- CONTENT AREA --}}
-            <main class="flex-1 overflow-y-auto p-6 md:p-8">
+            <main class="flex-1 overflow-y-auto p-6 md:p-8 bg-[#0f172a]">
                 @yield('content')
             </main>
         </div>
